@@ -394,6 +394,11 @@ export class ProViewerScene {
             mats.forEach((m) => {
               if (m instanceof THREE.MeshStandardMaterial) {
                 m.envMapIntensity = 1.15;
+                if (m.name.includes('Palm') || m.name.includes('Foliage') || m.alphaTest > 0) {
+                  m.side = THREE.DoubleSide;
+                  m.alphaTest = 0.45;
+                  m.transparent = false;
+                }
                 if (m.map) {
                   m.map.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
                 }

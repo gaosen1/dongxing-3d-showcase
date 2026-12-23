@@ -2,8 +2,12 @@ import bpy
 import bmesh
 import math
 import os
+import sys
 import numpy as np
 from mathutils import Vector, Euler
+
+sys.path.insert(0, "/Users/gaosen/.gemini/antigravity/scratch/dongxing-pro-3d/scripts")
+from pbr_utils import add_curved_palm_tree, create_realistic_palm_frond_material, load_ai_pbr_material
 
 OUT_DIR = "/Users/gaosen/.gemini/antigravity/scratch/dongxing-pro-3d"
 GLB_OUT = os.path.join(OUT_DIR, "public/models/guomen_bridge2_pro.glb")
@@ -198,14 +202,14 @@ MAT_RED_DEEP = make_pbr_mat("ChinaRedDeep", (0.19, 0.007, 0.009), roughness=0.36
 MAT_GLASS = make_pbr_mat("CurtainGlass", (0.015, 0.055, 0.11), roughness=0.05, metallic=0.88)
 MAT_MULLION = make_pbr_mat("DarkAluminumMullion", (0.045, 0.055, 0.07), roughness=0.30, metallic=0.84)
 MAT_GOLD = make_pbr_mat("EmblemGold", (0.85, 0.48, 0.045), roughness=0.22, metallic=0.92, emission=(0.75, 0.42, 0.05), emission_strength=0.15)
-MAT_STONE_BASE = make_pbr_mat("GranitePlinth", (0.28, 0.29, 0.31), roughness=0.56, metallic=0.04)
+MAT_STONE_BASE = load_ai_pbr_material("GranitePlinth", "seawall_concrete_albedo.jpg", uv_scale=(2.5, 1.5), normal_strength=0.65, rough_min=0.55, rough_max=0.92)
 MAT_STEEL = make_pbr_mat("BrushedSteel", (0.58, 0.61, 0.64), roughness=0.24, metallic=0.88)
 MAT_WARM_LED = make_pbr_mat("WarmArchLED", (1.0, 0.78, 0.42), roughness=0.2, emission=(1.0, 0.76, 0.38), emission_strength=2.4)
-MAT_PLAZA = make_textured_mat("PlazaGranite", granite_col, granite_rough, uv_scale=(14.0, 11.0))
+MAT_PLAZA = load_ai_pbr_material("PlazaGranite", "plaza_granite_albedo.jpg", uv_scale=(14.0, 11.0), normal_strength=0.68, rough_min=0.42, rough_max=0.88)
 MAT_ROAD = make_textured_mat("HighwayAsphaltMat", road_col, roughness=0.78, uv_scale=(1.0, 5.0))
 MAT_PLAQUE = make_textured_mat("GuomenPlaqueMat", plaque_img, roughness=0.28, metallic=0.22)
 MAT_GRASS = make_pbr_mat("LushLawn", (0.032, 0.115, 0.024), roughness=0.88)
-MAT_FOLIAGE = make_pbr_mat("SubtropicalFoliage", (0.022, 0.088, 0.022), roughness=0.68)
+MAT_FOLIAGE = create_realistic_palm_frond_material("SubtropicalFoliage")
 MAT_TRUNK = make_pbr_mat("TreeTrunk", (0.09, 0.06, 0.038), roughness=0.92)
 
 
@@ -481,28 +485,7 @@ for idx, (fx, fh) in enumerate([(-28.0, 16.0), (-24.5, 19.0), (-21.0, 16.0)]):
 
 # 广场两侧对称石材绿化花坛 + 精致南国大王椰/棕榈树（弯曲树干 + 舒展羽状叶片）
 def add_palm_tree(prefix, tx, ty, height=8.5):
-    segs = 5
-    seg_h = height / segs
-    for s in range(segs):
-        r1 = 0.34 - s * 0.035
-        add_cylinder(f"{prefix}_T{s}", r1, seg_h + 0.12, (tx, ty, 0.6 + s * seg_h + seg_h / 2), MAT_TRUNK, verts=10)
-    top_z = 0.6 + height
-    # 10 片四向舒展弧形棕榈大叶
-    for k in range(10):
-        ang = (k / 10.0) * math.pi * 2
-        pitch = 0.32 if k % 2 == 0 else 0.58
-        flen = 3.2 if k % 2 == 0 else 2.6
-        fx = tx + math.cos(ang) * (flen * 0.52)
-        fy = ty + math.sin(ang) * (flen * 0.52)
-        fz = top_z + (0.25 if k % 2 == 0 else -0.35)
-        add_box(
-            f"{prefix}_F{k}",
-            (flen, 0.72, 0.08),
-            (fx, fy, fz),
-            MAT_FOLIAGE,
-            rot=(0.0, pitch, ang),
-            bevel=0.02,
-        )
+    add_curved_palm_tree(scene, prefix, tx, ty, 0.6, MAT_TRUNK, MAT_FOLIAGE, height=height)
 
 
 for side in (-1, 1):
@@ -546,8 +529,7 @@ bpy.ops.export_scene.gltf(
     filepath=GLB_OUT,
     export_format="GLB",
     export_yup=True,
-    export_image_format="JPEG",
-    export_jpeg_quality=90,
+    export_image_format="AUTO",
     export_draco_mesh_compression_enable=True,
     export_draco_mesh_compression_level=6,
 )

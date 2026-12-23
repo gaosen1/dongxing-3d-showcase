@@ -2,8 +2,12 @@ import bpy
 import bmesh
 import math
 import os
+import sys
 import numpy as np
 from mathutils import Vector, Euler
+
+sys.path.insert(0, "/Users/gaosen/.gemini/antigravity/scratch/dongxing-pro-3d/scripts")
+from pbr_utils import add_curved_palm_tree, create_realistic_palm_frond_material, load_ai_pbr_material
 
 OUT_DIR = "/Users/gaosen/.gemini/antigravity/scratch/dongxing-pro-3d"
 GLB_OUT = os.path.join(OUT_DIR, "public/models/shanhai_plaza_pro.glb")
@@ -74,11 +78,9 @@ def make_textured_mat(name, img, roughness=0.52, uv_scale=(1.0, 1.0)):
     return mat
 
 
-paving_img = make_plaza_stripe_texture()
-
-# Linear-calibrated PBR materials
-MAT_PAVING = make_textured_mat("ShanhaiPavingMat", paving_img, roughness=0.54, uv_scale=(5.0, 5.0))
-MAT_SEAWALL = make_pbr_mat("SeawallConcrete", (0.36, 0.37, 0.38), roughness=0.72)
+# Nano Banana AI 真实 PBR 材质（Albedo + Sobel Normal + Roughness）+ 真实羽状透明棕榈叶
+MAT_PAVING = load_ai_pbr_material("ShanhaiPavingMat", "plaza_granite_albedo.jpg", uv_scale=(2.2, 2.2), normal_strength=0.72, rough_min=0.45, rough_max=0.90)
+MAT_SEAWALL = load_ai_pbr_material("SeawallConcrete", "seawall_concrete_albedo.jpg", uv_scale=(3.5, 1.2), normal_strength=0.85, rough_min=0.62, rough_max=0.95)
 MAT_MARBLE = make_pbr_mat("CenterMarbleDeck", (0.76, 0.73, 0.67), roughness=0.38)
 MAT_RED_AXIS = make_pbr_mat("RedGraniteAxis", (0.32, 0.035, 0.035), roughness=0.40)
 MAT_MAP_BORDER = make_pbr_mat("ChinaMapRelief", (0.14, 0.16, 0.20), roughness=0.45, metallic=0.35)
@@ -90,7 +92,7 @@ MAT_SCULPT_BLUE = make_pbr_mat("ShanhaiSculptureBlue", (0.018, 0.26, 0.56), roug
 MAT_RAIL = make_pbr_mat("WhiteStoneRail", (0.74, 0.75, 0.76), roughness=0.42)
 MAT_STEEL = make_pbr_mat("StainlessSteel", (0.62, 0.65, 0.68), roughness=0.22, metallic=0.88)
 MAT_GRASS = make_pbr_mat("ShanhaiHedge", (0.028, 0.11, 0.022), roughness=0.82)
-MAT_PALM = make_pbr_mat("PalmLeaf", (0.024, 0.095, 0.020), roughness=0.65)
+MAT_PALM = create_realistic_palm_frond_material("PalmLeaf")
 MAT_TRUNK = make_pbr_mat("PalmTrunk", (0.10, 0.068, 0.042), roughness=0.92)
 MAT_VISITOR_WALL = make_pbr_mat("VisitorCenterWall", (0.68, 0.67, 0.64), roughness=0.52)
 MAT_VISITOR_ROOF = make_pbr_mat("VisitorCenterRoof", (0.20, 0.21, 0.23), roughness=0.62)
@@ -307,24 +309,7 @@ for side in (-1, 1):
 
 # ---------- 5. 右侧弧形绿篱花坛 + 亚热带棕榈树阵 + 游客服务中心 ----------
 def add_palm_tree(prefix, tx, ty, height=7.2):
-    segs = 4
-    sh = height / segs
-    for s in range(segs):
-        r = 0.28 - s * 0.03
-        add_cylinder(f"{prefix}_T{s}", r, sh + 0.1, (tx, ty, 0.2 + s * sh + sh / 2), MAT_TRUNK, verts=10)
-    tz = 0.2 + height
-    for k in range(9):
-        ang = (k / 9.0) * math.pi * 2
-        pitch = 0.34 if k % 2 == 0 else 0.58
-        flen = 2.8 if k % 2 == 0 else 2.2
-        add_box(
-            f"{prefix}_F{k}",
-            (flen, 0.62, 0.07),
-            (tx + math.cos(ang) * flen * 0.5, ty + math.sin(ang) * flen * 0.5, tz + (0.2 if k % 2 == 0 else -0.3)),
-            MAT_PALM,
-            rot=(0, pitch, ang),
-            bevel=0.02,
-        )
+    add_curved_palm_tree(scene, prefix, tx, ty, 0.2, MAT_TRUNK, MAT_PALM, height=height)
 
 
 # 标志性右侧新月弧形绿篱带（对应航拍图右侧弯月绿植）
@@ -378,8 +363,7 @@ bpy.ops.export_scene.gltf(
     filepath=GLB_OUT,
     export_format="GLB",
     export_yup=True,
-    export_image_format="JPEG",
-    export_jpeg_quality=90,
+    export_image_format="AUTO",
     export_draco_mesh_compression_enable=True,
     export_draco_mesh_compression_level=6,
 )
