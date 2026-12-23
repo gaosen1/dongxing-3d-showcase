@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/data/scenicdata.ts","./src/scene/dongxingscene.ts","./src/scene/landmarks.ts","./src/scene/shuttle.ts","./src/scene/terrain.ts","./src/scene/textures.ts"],"version":"5.8.3"}
