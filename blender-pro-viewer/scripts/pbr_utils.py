@@ -119,16 +119,14 @@ def create_realistic_palm_frond_material(name="RealisticPalmFrondMat"):
     stem_half_w = 0.036 * (1.0 - 0.72 * v)
     stem_mask = (abs_u < stem_half_w) & (v > 0.02) & (v < 0.97)
 
-    # 2. 26 对向外斜伸的羽裂小叶（带轻微抛物线弧度与尖端收细）
-    envelope = np.sin(np.clip((v - 0.06) / 0.92, 0.0, 1.0) * math.pi) ** 0.72
-    leaflet_reach = 0.94 * envelope
-    # 小叶沿斜向排列（向上倾斜）
-    slant_v = v - abs_u * 0.24
-    freq = 28.0
+    # 2. 22 对饱满羽裂小叶（避免远景 mipmap 衰减变细）
+    envelope = np.sin(np.clip((v - 0.05) / 0.93, 0.0, 1.0) * math.pi) ** 0.65
+    leaflet_reach = 0.96 * envelope
+    slant_v = v - abs_u * 0.22
+    freq = 20.0
     phase = (slant_v * freq) % 1.0
-    # 每片小叶在叶柄处宽、尖端收细成尖角
     rel_u = np.clip(abs_u / (leaflet_reach + 1e-5), 0.0, 1.0)
-    blade_width = 0.44 * (1.0 - rel_u ** 1.35)
+    blade_width = 0.48 * (1.0 - rel_u ** 1.65)
     leaflet_mask = (
         (abs_u <= leaflet_reach)
         & (abs_u >= stem_half_w * 0.6)
