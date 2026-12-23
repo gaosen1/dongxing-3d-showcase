@@ -7,10 +7,10 @@ import { ExternalLink, MapPin, RotateCw, Sparkles, X } from 'lucide-react';
 type PresetId = 'overview' | 'sculpture' | 'pier' | 'topdown';
 
 const PRESETS: Record<PresetId, { label: string; pos: [number, number, number]; target: [number, number, number] }> = {
-  overview: { label: '航拍全景', pos: [8.8, 6.2, 9.6], target: [0, 0.7, 0] },
-  sculpture: { label: '山海雕塑特写', pos: [3.2, 2.3, 3.8], target: [0, 1.1, 0] },
-  pier: { label: '亲水栈桥视角', pos: [-8.2, 5.4, 7.6], target: [-0.8, 0.4, -0.5] },
-  topdown: { label: '高空正射', pos: [0.5, 13.5, 2.2], target: [0, 0.2, 0] },
+  overview: { label: '航拍全景', pos: [8.4, 5.8, 9.2], target: [0.35, 0.7, 0] },
+  sculpture: { label: '山海雕塑特写', pos: [3.2, 2.3, 3.8], target: [0.45, 1.05, 0] },
+  pier: { label: '亲水栈桥视角', pos: [-8.0, 5.2, 7.2], target: [-0.6, 0.4, -0.4] },
+  topdown: { label: '高空正射', pos: [0.5, 13.0, 2.2], target: [0.3, 0.2, 0] },
 };
 
 export default function App() {
@@ -92,7 +92,7 @@ export default function App() {
 
     // COLMAP/gsplat 坐标系为 Z-up，绕 X 轴旋转 -90° 对齐 Three.js 标准 Y-up 并居中放大 10x
     viewer
-      .addSplatScene('/splats/shanhai_3dgs.splat', {
+      .addSplatScene('/splats/shanhai_3dgs.splat?v=20261223clean', {
         splatAlphaRemovalThreshold: 5,
         showLoadingUI: false,
         position: [0.45, 0.1, -0.25],
@@ -196,7 +196,7 @@ export default function App() {
       {!loaded && !errorMsg && (
         <div className="loading-overlay">
           <div className="loading-card">
-            <div className="loading-title">正在加载 3D 高斯泼溅实景（22.4 万高斯点）…</div>
+            <div className="loading-title">正在加载 3D 高斯泼溅实景（已去浮噪 · 12.7 万点）…</div>
             <div className="loading-track">
               <div className="loading-fill" style={{ width: `${progress}%` }} />
             </div>
@@ -263,11 +263,11 @@ export default function App() {
             </div>
             <div className="spec-item">
               <span className="spec-label">高斯点数</span>
-              <span className="spec-value">224,531 Splats</span>
+              <span className="spec-value">127,280 Splats（已去浮噪）</span>
             </div>
             <div className="spec-item">
               <span className="spec-label">网页体积</span>
-              <span className="spec-value">6.85 MB（纯 `.splat`）</span>
+              <span className="spec-value">4.07 MB（精裁 `.splat`）</span>
             </div>
             <div className="spec-item">
               <span className="spec-label">训练算力</span>
