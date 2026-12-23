@@ -30,25 +30,25 @@ export interface ModelConfig {
 export const MODELS: Record<ModelKey, ModelConfig> = {
   guomen2: {
     key: 'guomen2',
-    title: '国门二桥 · 68米双翼新国门',
-    subtitle: 'Blender 5.3 精细建模 · PBR 幕墙与 3D 立体金字',
+    title: '国门二桥 · 实景对照精模',
+    subtitle: '严格对照实景照重制 · 米白巨框 + 暗红悬挑双翼',
     badge: 'Blender 精模 ①',
-    url: '/models/guomen_bridge2_pro.glb?v=20261223pbr4',
-    sizeLabel: '4.7 MB（AI-PBR + Draco）',
+    url: '/models/guomen_bridge2_pro.glb?v=20261223real',
+    sizeLabel: '4.6 MB（AI-PBR + Draco）',
     description:
-      '按 1:1 真实米制（总高 68m、跨度 60m）在 Blender 中精细构建：含倒梯形外骨骼白柱、双层玻璃幕墙铝框、五层凌空上翘“振翅双翼”屋冠、3D 挤出立体金色铭文、360° 观光层及 6 车道查验通道。',
+      '严格对照东兴口岸二桥国门楼实景照片 1:1 重构：中央暖米白石材「门」字主框（配暖金轮廓灯带、金色国徽、立体「中华人民共和国」大字与顶旗）、深凹中国红井字藻井门洞、两侧 7 层暗红框架塔楼与两级红色阶梯悬挑双翼、2 层灰白联检裙房及多球中华灯。',
     specs: [
-      { label: '建模工艺', value: 'Blender 5.3 + 全倒角 + PBR' },
-      { label: '建筑尺度', value: '总高 68m · 翼展 92m' },
-      { label: '核心细节', value: '3D 立体金字 · 反光幕墙 · 查验岛' },
-      { label: '文件体积', value: '1.8 MB（离线 Draco 秒开）' },
+      { label: '建模工艺', value: '对照实景照 1:1 Blender 重制' },
+      { label: '核心结构', value: '米白门框 · 暗红阶梯悬挑双翼' },
+      { label: '配景细节', value: '井字藻井 · 联检裙房 · 中华灯' },
+      { label: '文件体积', value: '4.6 MB（18 合批 Mesh）' },
     ],
     hasOcean: false,
     presets: [
-      { id: 'hero', label: '45° 英雄全景', pos: [88, 42, 108], target: [8, 28, 0] },
-      { id: 'front', label: '正立面仰视', pos: [0, 22, 92], target: [0, 36, 0] },
-      { id: 'plaque', label: '国徽铭文特写', pos: [14, 44, 52], target: [2, 46, 0] },
-      { id: 'plaza', label: '6车道通关口', pos: [-38, 12, 68], target: [0, 14, 0] },
+      { id: 'hero', label: '45° 英雄全景', pos: [92, 34, 110], target: [6, 26, 0] },
+      { id: 'front', label: '正立面仰视', pos: [0, 20, 96], target: [0, 30, 0] },
+      { id: 'plaque', label: '国徽铭文特写', pos: [12, 38, 48], target: [2, 39, 0] },
+      { id: 'plaza', label: '6车道通关口', pos: [-40, 13, 72], target: [0, 14, 0] },
     ],
   },
   shanhai: {
