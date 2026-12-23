@@ -481,7 +481,7 @@ for side in (-1, 1):
 for idx, (fx, fh) in enumerate([(-28.0, 16.0), (-24.5, 19.0), (-21.0, 16.0)]):
     add_cylinder(f"FlagPoleBase_{idx}", 0.55, 0.7, (fx, -32.0, 0.35), MAT_STONE_BASE, verts=16)
     add_cylinder(f"FlagPole_{idx}", 0.11, fh, (fx, -32.0, fh / 2 + 0.5), MAT_STEEL, verts=12)
-    add_box(f"Flag_{idx}", (3.2, 0.08, 2.0), (fx + 1.65, -32.0, fh - 0.8), MAT_RED_PANEL, bevel=0.01)
+    add_box(f"Flag_{idx}", (3.2, 0.18, 2.0), (fx + 1.65, -32.0, fh - 0.8), MAT_RED_PANEL, bevel=0.02)
 
 # 广场两侧对称石材绿化花坛 + 精致南国大王椰/棕榈树（弯曲树干 + 舒展羽状叶片）
 def add_palm_tree(prefix, tx, ty, height=8.5):
@@ -532,5 +532,6 @@ bpy.ops.export_scene.gltf(
     export_image_format="AUTO",
     export_draco_mesh_compression_enable=True,
     export_draco_mesh_compression_level=6,
+    export_draco_position_quantization=14,
 )
 print("GUOMEN2_BUILD_OK:", GLB_OUT)

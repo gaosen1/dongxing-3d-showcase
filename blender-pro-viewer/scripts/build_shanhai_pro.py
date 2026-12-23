@@ -370,5 +370,6 @@ bpy.ops.export_scene.gltf(
     export_image_format="AUTO",
     export_draco_mesh_compression_enable=True,
     export_draco_mesh_compression_level=6,
+    export_draco_position_quantization=14,
 )
 print("SHANHAI_PRO_BUILD_OK:", GLB_OUT)
