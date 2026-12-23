@@ -139,12 +139,16 @@ def add_extruded_polygon(name, pts_2d, z_bot, height, mat, bevel=0.12):
         bm.faces.new((bot_verts[i], bot_verts[j], top_verts[j], top_verts[i]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
-    # Box-projected UVs for clean granite tiling
+    # Box-projected UVs: top/bottom use (x,y), vertical seawall sides use (x+y, z)
     uv_layer = bm.loops.layers.uv.new("UVMap")
     for f in bm.faces:
+        is_side = abs(f.normal.z) < 0.5
         for loop in f.loops:
             co = loop.vert.co
-            loop[uv_layer].uv = (co.x / 18.0, co.y / 18.0)
+            if is_side:
+                loop[uv_layer].uv = ((co.x + co.y) / 7.0, co.z / 2.8)
+            else:
+                loop[uv_layer].uv = (co.x / 18.0, co.y / 18.0)
 
     bm.to_mesh(mesh)
     bm.free()

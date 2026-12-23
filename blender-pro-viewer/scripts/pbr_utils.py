@@ -155,6 +155,7 @@ def create_realistic_palm_frond_material(name="RealisticPalmFrondMat"):
 
     mat = bpy.data.materials.new(name=name)
     mat.use_nodes = True
+    mat.use_backface_culling = False
     mat.blend_method = "CLIP" if hasattr(mat, "blend_method") else "OPAQUE"
     if hasattr(mat, "alpha_threshold"):
         mat.alpha_threshold = 0.45

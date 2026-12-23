@@ -33,7 +33,7 @@ export const MODELS: Record<ModelKey, ModelConfig> = {
     title: '国门二桥 · 68米双翼新国门',
     subtitle: 'Blender 5.3 精细建模 · PBR 幕墙与 3D 立体金字',
     badge: 'Blender 精模 ①',
-    url: '/models/guomen_bridge2_pro.glb?v=20261223pbr',
+    url: '/models/guomen_bridge2_pro.glb?v=20261223pbr2',
     sizeLabel: '4.7 MB（AI-PBR + Draco）',
     description:
       '按 1:1 真实米制（总高 68m、跨度 60m）在 Blender 中精细构建：含倒梯形外骨骼白柱、双层玻璃幕墙铝框、五层凌空上翘“振翅双翼”屋冠、3D 挤出立体金色铭文、360° 观光层及 6 车道查验通道。',
@@ -56,7 +56,7 @@ export const MODELS: Record<ModelKey, ModelConfig> = {
     title: '竹山 · 山海相连地标广场',
     subtitle: '对照航拍 1:1 Blender 精模 · 锐利雕塑与 52m 栈桥',
     badge: 'Blender 精模 ②',
-    url: '/models/shanhai_plaza_pro.glb?v=20261223pbr',
+    url: '/models/shanhai_plaza_pro.glb?v=20261223pbr2',
     sizeLabel: '2.7 MB（AI-PBR + Draco）',
     description:
       '严格对照真实无人机航拍 8 帧视角比例，在 Blender 中精细重建五边形滨海半岛、红蓝立体缠绕「山海相连」冲天主雕塑、中国地图轮廓浮雕、52 米入海亲水栈桥、新月弧形绿篱与游客服务中心。',
@@ -281,12 +281,12 @@ export class ProViewerScene {
 
       this.sunLight.position.copy(sunVec).multiplyScalar(140);
       this.sunLight.color.set('#fff6e5');
-      this.sunLight.intensity = 2.35;
+      this.sunLight.intensity = 1.85;
       this.hemiLight.color.set('#dbeafe');
       this.hemiLight.groundColor.set('#5c6660');
-      this.hemiLight.intensity = 0.62;
+      this.hemiLight.intensity = 0.52;
       this.nightFillLight.intensity = 0;
-      this.renderer.toneMappingExposure = 0.94;
+      this.renderer.toneMappingExposure = 0.86;
       (this.scene.fog as THREE.FogExp2).color.set('#c9ddf2');
 
       this.oceanMat.uniforms.uShallow.value.set('#1f7688');
@@ -390,6 +390,7 @@ export class ProViewerScene {
             const mesh = obj as THREE.Mesh;
             mesh.castShadow = true;
             mesh.receiveShadow = true;
+            mesh.frustumCulled = false;
             const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
             mats.forEach((m) => {
               if (m instanceof THREE.MeshStandardMaterial) {
@@ -398,6 +399,7 @@ export class ProViewerScene {
                   m.side = THREE.DoubleSide;
                   m.alphaTest = 0.45;
                   m.transparent = false;
+                  m.needsUpdate = true;
                 }
                 if (m.map) {
                   m.map.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
