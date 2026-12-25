@@ -93,6 +93,7 @@ export default function App() {
     // COLMAP/gsplat 坐标系为 Z-up，绕 X 轴旋转 -90° 对齐 Three.js 标准 Y-up 并居中放大 10x
     viewer
       .addSplatScene('/splats/shanhai_3dgs.splat?v=20261223clean', {
+        format: GaussianSplats3D.SceneFormat.Splat,
         splatAlphaRemovalThreshold: 5,
         showLoadingUI: false,
         position: [0.45, 0.1, -0.25],
